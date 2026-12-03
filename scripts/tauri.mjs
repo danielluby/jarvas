@@ -7,6 +7,7 @@
 // `dev` also reuses a Vite dev server that is already running instead of failing on the busy port.
 import { execFileSync, spawn } from "node:child_process";
 import { existsSync, readdirSync } from "node:fs";
+import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
@@ -89,6 +90,10 @@ function findNinja() {
 // pass Windows' 260-character limit even from the short `t/` build folder (.cargo/config.toml).
 // Ninja does not create those folders. Only for Vulkan builds: the CPU build folders were
 // configured with MSBuild, and CMake refuses to switch generators in place.
+// Even from the short `t/` folder, "Desktop\Jarvas" (2 letters longer than "Desktop\jvOS") pushes the
+// Vulkan shader generator's compiler check past 260 characters (LNK1104 on intermediate.manifest,
+// 2026-11-26). GPU builds go to a short folder in the user's home, as in Rudi (~/rudi-t).
+if (process.platform === "win32" && vulkan && !env.CARGO_TARGET_DIR) env.CARGO_TARGET_DIR = join(homedir(), "jv2-t");
 if (process.platform === "win32" && vulkan && !env.CMAKE_GENERATOR) {
   const ninja = findNinja();
   if (ninja) {

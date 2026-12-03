@@ -1,11 +1,11 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "JARVIS OS",
+  "productName": "Jarvas",
   "version": "0.1.0",
-  "identifier": "dev.jarvis.os",
+  "identifier": "com.jarvis.os.v2",
   "build": {
     "beforeDevCommand": "npm run dev:web",
-    "devUrl": "http://localhost:1420",
+    "devUrl": "http://localhost:1425",
     "beforeBuildCommand": "npm run build",
     "frontendDist": "../dist"
   },
