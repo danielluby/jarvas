@@ -108,7 +108,7 @@ if (process.platform === "win32" && vulkan && !env.CMAKE_GENERATOR) {
 }
 
 /** `devUrl` in src-tauri/tauri.conf.json. */
-const DEV_URL = "http://localhost:1420";
+const DEV_URL = "http://localhost:1425";
 
 /** True when the JARVIS Vite dev server is already up (e.g. `npm run dev:web` in another terminal). */
 async function isDevServerRunning() {

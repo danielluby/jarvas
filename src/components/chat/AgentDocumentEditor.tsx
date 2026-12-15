@@ -69,7 +69,9 @@ export function AgentDocumentEditor({ file, text, saving, error, saveLabel = "Sa
   }
 
   function randomizeSoul() {
-    const options = soulTemplates.filter((template) => template !== text.trim());
+    // The editor holds LF text; a Windows checkout gives the templates CRLF.
+    const normalize = (value: string) => value.replace(/\r\n/g, "\n").trim();
+    const options = soulTemplates.filter((template) => normalize(template) !== normalize(text));
     replaceWith(options[Math.floor(Math.random() * options.length)]);
   }
 

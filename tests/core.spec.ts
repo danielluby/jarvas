@@ -45,7 +45,7 @@ test.use({
     cookies: [],
     origins: [
       {
-        origin: "http://localhost:1420",
+        origin: "http://localhost:1425",
         localStorage: [
           { name: "jarvis.boot", value: '{"enabled":false,"sound":false}' },
           { name: "jarvis.settings", value: PLAIN_SETTINGS },

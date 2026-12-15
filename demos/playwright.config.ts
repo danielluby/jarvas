@@ -27,7 +27,7 @@ export default defineConfig({
   retries: 0,
   reporter: [["list"]],
   use: {
-    baseURL: "http://localhost:1420",
+    baseURL: "http://localhost:1425",
     channel: "msedge",
     // Headed: headless Edge falls back to SwiftShader, and the 3D core drops to a few frames a second.
     headless: process.env.DEMO_HEADLESS === "1",
@@ -43,7 +43,7 @@ export default defineConfig({
   ],
   webServer: {
     command: "npm run dev:web",
-    url: "http://localhost:1420",
+    url: "http://localhost:1425",
     reuseExistingServer: true,
     timeout: 60_000,
   },

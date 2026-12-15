@@ -12,7 +12,7 @@ export default defineConfig({
   workers: 1,
   reporter: [["list"]],
   use: {
-    baseURL: "http://localhost:1420",
+    baseURL: "http://localhost:1425",
     // Every test starts with the boot screen and the top bar turned off, and the 3D hologram instead
     // of the default 2D rings; boot.spec.ts plays a fresh install, taskbar.spec.ts covers the bar
     // and core.spec.ts the default core.
@@ -20,7 +20,7 @@ export default defineConfig({
       cookies: [],
       origins: [
         {
-          origin: "http://localhost:1420",
+          origin: "http://localhost:1425",
           localStorage: [
             { name: "jarvis.boot", value: '{"enabled":false,"sound":false}' },
             { name: "jarvis.settings", value: '{"taskbar":false}' },
@@ -48,7 +48,7 @@ export default defineConfig({
   ],
   webServer: {
     command: "npm run dev:web",
-    url: "http://localhost:1420",
+    url: "http://localhost:1425",
     reuseExistingServer: true,
     timeout: 60_000,
   },
